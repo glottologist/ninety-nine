@@ -66,7 +66,7 @@ pub fn build_results_from_counts(
             out.push((id.clone(), class, *c)); // clone: result owns TestId
         }
     }
-    out.sort_by(|a, b| a.0.key().cmp(&b.0.key()));
+    out.sort_by_key(|a| a.0.key());
     out
 }
 

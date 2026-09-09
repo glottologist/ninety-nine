@@ -136,9 +136,10 @@ impl FromStr for RunPhase {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SessionKind {
+    #[default]
     Detection,
     Diagnose,
 }
@@ -162,12 +163,6 @@ impl FromStr for SessionKind {
             "diagnose" => Ok(Self::Diagnose),
             _ => Err(format!("unknown session kind: {s}")),
         }
-    }
-}
-
-impl Default for SessionKind {
-    fn default() -> Self {
-        Self::Detection
     }
 }
 
